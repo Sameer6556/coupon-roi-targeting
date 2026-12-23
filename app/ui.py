@@ -102,6 +102,11 @@ def money(x: float, decimals: int = 0) -> str:
     return f"{sign}${x:,.{decimals}f}"
 
 
+def text(s: str) -> str:
+    """Text with money amounts, ready for Streamlit: it would read the part between two dollar signs as maths."""
+    return s.replace("$", r"\$")
+
+
 def bundle_ready() -> bool:
     if (APP_DIR / "app.duckdb").exists():
         return True

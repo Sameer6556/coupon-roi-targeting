@@ -34,10 +34,14 @@ jobs:
           python - <<'EOF'
           from streamlit.testing.v1 import AppTest
           import glob
+          import re
           for page in ["app/Home.py", *sorted(glob.glob("app/pages/*.py"))]:
               at = AppTest.from_file(page, default_timeout=120)
               at.run()
               assert not at.exception, (page, [e.value for e in at.exception])
+              texts = [e.value for e in [*at.markdown, *at.caption, *at.info]] + [m.delta for m in at.metric]
+              maths = [t for t in texts if len(re.findall(r"(?<!\\)\$", t)) > 1]  # $...$ would show as a formula
+              assert not maths, (page, maths)
               print("ok", page)
           EOF
 

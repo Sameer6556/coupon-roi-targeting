@@ -62,7 +62,7 @@ left, right = st.columns([1.15, 1])
 with left:
     st.subheader("What I found")
     st.markdown(
-        f"""
+        ui.text(f"""
 1. **Most of the apparent lift is targeting bias.** Before any booklet arrived, recipients already spent
    {min(ratios):.1f}x to {max(ratios):.1f}x more per week than non-recipients. Matching each recipient to a look-alike
    and comparing *changes* in spend shrinks the effect from ${pooled["naive_post"]["est"]:.0f}/week to
@@ -79,7 +79,7 @@ with left:
    Promising, but the interval on that gain still touches zero.
 4. **Next step:** mail the next wave by uplift with a randomised holdout. Even with CUPED, detecting an effect this
    small needs about {power["n_per_arm_cuped"]:,.0f} households per arm, so pool holdouts across several waves.
-"""
+""")
     )
 with right:
     waves = causal["waves"]

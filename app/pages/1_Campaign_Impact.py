@@ -227,7 +227,9 @@ with tab5:
     c2.metric(
         "Simulated profit per booklet",
         ui.money(roi["simulated_profit_per_booklet"], 2),
-        f"95% CI {ui.money(roi['simulated_profit_lo'], 2)} to {ui.money(roi['simulated_profit_hi'], 2)}",
+        ui.text(
+            f"95% CI {ui.money(roi['simulated_profit_lo'], 2)} to {ui.money(roi['simulated_profit_hi'], 2)}"
+        ),
         delta_color="off",
     )
     c3.metric("Chance a booklet paid off", f"{roi['prob_profitable']:.0%}")

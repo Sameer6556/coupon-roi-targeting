@@ -43,7 +43,7 @@ con = ui.db().cursor()
 def show(df, sql, summary=None):
     st.code(sql, language="sql")
     if summary:
-        st.info(summary)
+        st.info(ui.text(summary))
     st.dataframe(df, hide_index=True, width="stretch")
     if df.shape[1] == 2 and len(df) > 1 and df.dtypes.iloc[1].kind in "if":
         x, y = df.columns
